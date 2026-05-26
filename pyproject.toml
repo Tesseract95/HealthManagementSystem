@@ -8,7 +8,7 @@ version = "0.1.0"
 description = "Smart Health Management System: AI-powered symptom analysis, doctor recommendations, and appointment scheduling using Google Gemini and Pinecone RAG."
 readme = "README.md"
 requires-python = ">=3.10"
-license = { text = "MIT" }
+license = "MIT"
 authors = [
     { name = "HealthLink Contributors" },
 ]
@@ -18,7 +18,6 @@ classifiers = [
     "Framework :: FastAPI",
     "Intended Audience :: Developers",
     "Intended Audience :: Healthcare Industry",
-    "License :: OSI Approved :: MIT License",
     "Programming Language :: Python :: 3",
     "Programming Language :: Python :: 3.10",
     "Programming Language :: Python :: 3.11",
@@ -30,8 +29,8 @@ dependencies = [
     # FastAPI and Server
     "fastapi==0.109.0",
     "uvicorn[standard]==0.27.0",
-    "pydantic==2.5.3",
-    "pydantic-settings==2.1.0",
+    "pydantic>=2.7.4,<3.0",
+    "pydantic-settings>=2.1.0,<3.0",
     "python-multipart==0.0.6",
 
     # LangChain 1.x with Google GenAI integration
@@ -41,7 +40,7 @@ dependencies = [
     "langchain-google-genai>=3.0.0",
 
     # Vector Store
-    "pinecone-client>=3.0.0",
+    "pinecone>=5.0.0",
 
     # Database
     "sqlalchemy==2.0.25",
@@ -55,10 +54,6 @@ dependencies = [
     # Data Processing
     "pandas==2.1.4",
     "numpy==1.26.3",
-
-    # Streamlit UI
-    "streamlit==1.30.0",
-    "plotly==5.18.0",
 ]
 
 [project.optional-dependencies]
@@ -80,7 +75,7 @@ Repository = "https://github.com/your-org/healthlink"
 healthlink = "main:app"
 
 [tool.setuptools]
-packages = ["agents", "api", "config", "core", "ui", "utils"]
+packages = ["agents", "api", "config", "core", "utils"]
 
 [tool.pytest.ini_options]
 minversion = "7.0"

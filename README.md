@@ -40,7 +40,7 @@ HealthLink/
 │   ├── doctors.csv     # 100 doctors across 30 specialties
 │   ├── symptoms_kb.json # 200+ medical conditions
 │   └── healthlink.db   # SQLite database (auto-generated)
-└── ui/                 # Streamlit interface (optional)
+└── frontend/           # React + Vite + Tailwind UI
 ```
 
 ### Agent Pipeline
@@ -97,12 +97,20 @@ python main.py
 # - Health Check: http://localhost:8000/api/v1/health
 ```
 
-6. **(Optional) Run Streamlit UI**
+6. **Run the React frontend**
 ```bash
-# In another terminal
-streamlit run ui/streamlit_app.py
-# Access at: http://localhost:8501
+# In another terminal, from the project root
+cd frontend
+npm install
+npm run dev
+# Open http://localhost:3000
 ```
+
+The Vite dev server proxies `/api/*` to the FastAPI backend on port 8000, so
+you only need to point your browser at `http://localhost:3000`. For a
+production build, run `npm run build` — the static output lands in
+`frontend/dist/` and can be served by any static host or behind the FastAPI
+process.
 
 ### Testing the API
 
@@ -345,8 +353,18 @@ healthlink/
 │   ├── doctors.csv          # 100 doctors dataset
 │   ├── symptoms_kb.json     # 200+ medical conditions
 │   └── healthlink.db        # SQLite database (auto-created)
-├── ui/
-│   └── streamlit_app.py     # Streamlit interface
+├── frontend/                # React + Vite + Tailwind UI
+│   ├── package.json
+│   ├── vite.config.ts
+│   ├── tailwind.config.js
+│   ├── index.html
+│   └── src/
+│       ├── App.tsx
+│       ├── main.tsx
+│       ├── index.css
+│       ├── api/client.ts     # Typed axios client
+│       ├── types/api.ts      # Mirrors Pydantic schemas
+│       └── components/       # Header, SymptomForm, DoctorCard, ...
 ├── utils/
 │   ├── helpers.py           # Helper functions
 │   └── validators.py        # Input validation
@@ -374,7 +392,7 @@ healthlink/
 - ✅ LangChain 1.x with structured outputs
 - ✅ Simple Python logging (no external dependencies)
 - ✅ Input validation and error handling
-- ✅ Streamlit UI (optional)
+- ✅ React + Vite + Tailwind frontend
 - ✅ Docker support (Cloud Run + Hugging Face)
 - ✅ CI/CD pipeline (GitHub Actions)
 - ✅ End-to-end testing
@@ -405,7 +423,11 @@ healthlink/
 - **Hugging Face Spaces** - Alternative deployment
 - **GitHub Actions** - CI/CD
 
-### UI (Optional)
+### Frontend
 
-- **Streamlit** - Web interface
-- **Plotly** - Interactive charts
+- **React 18** - UI library
+- **Vite 5** - Dev server & bundler
+- **TypeScript** - Type safety
+- **Tailwind CSS** - Utility-first styling
+- **lucide-react** - Icon set
+- **axios** - HTTP client
