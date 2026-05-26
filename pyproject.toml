@@ -1,0 +1,104 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "healthlink"
+version = "0.1.0"
+description = "Smart Health Management System: AI-powered symptom analysis, doctor recommendations, and appointment scheduling using Google Gemini and Pinecone RAG."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [
+    { name = "HealthLink Contributors" },
+]
+keywords = ["healthcare", "genai", "fastapi", "langchain", "rag", "gemini", "pinecone"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Framework :: FastAPI",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Healthcare Industry",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+
+dependencies = [
+    # FastAPI and Server
+    "fastapi==0.109.0",
+    "uvicorn[standard]==0.27.0",
+    "pydantic==2.5.3",
+    "pydantic-settings==2.1.0",
+    "python-multipart==0.0.6",
+
+    # LangChain 1.x with Google GenAI integration
+    "langchain>=1.0.0",
+    "langchain-core>=0.3.0",
+    "langchain-text-splitters>=0.3.0",
+    "langchain-google-genai>=3.0.0",
+
+    # Vector Store
+    "pinecone-client>=3.0.0",
+
+    # Database
+    "sqlalchemy==2.0.25",
+    "aiosqlite==0.19.0",
+
+    # Utilities
+    "python-dotenv==1.0.0",
+    "httpx==0.26.0",
+    "tenacity==8.2.3",
+
+    # Data Processing
+    "pandas==2.1.4",
+    "numpy==1.26.3",
+
+    # Streamlit UI
+    "streamlit==1.30.0",
+    "plotly==5.18.0",
+]
+
+[project.optional-dependencies]
+test = [
+    "pytest==7.4.4",
+    "pytest-asyncio==0.23.3",
+    "pytest-cov==4.1.0",
+]
+dev = [
+    "pytest==7.4.4",
+    "pytest-asyncio==0.23.3",
+    "pytest-cov==4.1.0",
+]
+
+[project.urls]
+Repository = "https://github.com/your-org/healthlink"
+
+[project.scripts]
+healthlink = "main:app"
+
+[tool.setuptools]
+packages = ["agents", "api", "config", "core", "ui", "utils"]
+
+[tool.pytest.ini_options]
+minversion = "7.0"
+testpaths = ["tests"]
+asyncio_mode = "auto"
+addopts = [
+    "-ra",
+    "--strict-markers",
+    "--strict-config",
+]
+
+[tool.coverage.run]
+branch = true
+source = ["agents", "api", "config", "core", "utils"]
+
+[tool.coverage.report]
+exclude_lines = [
+    "pragma: no cover",
+    "raise NotImplementedError",
+    "if __name__ == .__main__.:",
+]
